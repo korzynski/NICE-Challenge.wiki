@@ -1,4 +1,4 @@
-# Transition Security-Desk, Prod-Joomla, and Fileshare from iptables to nftables
+# Transition from iptables to nftables
 * uninstall iptables from each machine (careful of loopback rule for Security-Desk)
 * iptables rules backups are in the home folders of each machine. 
 * use the default package managers on each machine to install nftables
