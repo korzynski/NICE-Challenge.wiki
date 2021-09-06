@@ -1,4 +1,4 @@
-# Transition Security-Desk (172.16.20.55), Prod-Joomla (172.16.10.100), and Fileshare (172.16.30.100) from iptables to nftables
+# Transition Security-Desk, Prod-Joomla, and Fileshare from iptables to nftables
 * uninstall iptables from each machine (careful of loopback rule for Security-Desk)
 * iptables rules backups are in the home folders of each machine. 
 * use the default package managers on each machine to install nftables
@@ -14,7 +14,24 @@
   * have it export logs of severity 'Warning' or higher to CSV files in C:\Users\playerone\Documents\Logs\. 
   * encode those files in UTF-8
 
+## SECURITY-DESK
+* IP 172.16.20.55
+* export iptables rules (just in case): `iptables-save > save.txt`
+* Install nftables: `apt install nftables iptables-nftables-compat`
+* translate iptables rules to nftables format: `iptables-restore-translate -f save.txt > ruleset.nft`
+* edit rules: `nano ruleset.nft`
+  * add to INPUT rule for dport 22, between "counter" and "accept": `log prefix "SSH DETECTED"`
+  * add loopback rule: `add rule ip filter INPUT iifname "lo" counter accept`
+* clear rules: `nft flush ruleset`
+* import rulseset: `nft -f ruleset.nft`
+* Save config: `nft list ruleset > /root/nftables.conf`
+* uninstall iptables: `apt autoremove --purge iptables`
+* Enable service to autorun: `systemctl enable nftables.service`
+* Start service: `systemctl start nftables.service`
+* Restart server.
+
 ## PROD-JOOMLA
+* SSH to 172.16.10.100
 * export iptables rules (just in case): `iptables-save > save.txt`
 * Install nftables: `apt install nftables iptables-nftables-compat`
 * translate iptables rules to nftables format: `iptables-restore-translate -f save.txt > ruleset.nft`
@@ -31,6 +48,7 @@
 * rules apparently not taking effect. Had to restart server.
 
 ## FILESHARE
+* SSH to 172.16.30.100
 * export iptables rules (just in case): `iptables-save > save.txt`
 * Install nftables: `apt install nftables iptables-nftables-compat`
 * iptables-restore-translate apparently not available in this version of Ubuntu:
@@ -49,21 +67,6 @@
 * `systemd enable nftables.service` - success!
 * uninstall iptables `apt autoremove --purge iptables`
 * still lost my SSH connection - had to connect directly to console and restart server. Oh well.
-
-## SECURITY-DESK
-* export iptables rules (just in case): `iptables-save > save.txt`
-* Install nftables: `apt install nftables iptables-nftables-compat`
-* translate iptables rules to nftables format: `iptables-restore-translate -f save.txt > ruleset.nft`
-* edit rules: `nano ruleset.nft`
-  * add to INPUT rule for dport 22, between "counter" and "accept": `log prefix "SSH DETECTED"`
-  * add loopback rule: `add rule ip filter INPUT iifname "lo" counter accept`
-* clear rules: `nft flush ruleset`
-* import rulseset: `nft -f ruleset.nft`
-* Save config: `nft list ruleset > /root/nftables.conf`
-* uninstall iptables: `apt autoremove --purge iptables`
-* Enable service to autorun: `systemctl enable nftables.service`
-* Start service: `systemctl start nftables.service`
-* Restart server.
 
 ## DOMAIN CONTROLLER
 * install application from desktop
