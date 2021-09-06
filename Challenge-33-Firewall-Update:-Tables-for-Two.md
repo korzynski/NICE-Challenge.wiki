@@ -72,6 +72,7 @@
 * Navigate to Destination
   * set log folder to C:\Users\playerone\Documents\Logs\
   * set encoding to UTF-8
+* Start server
 * verify folders and CSV files created under C:\Users\playerone\Documents\Logs\
 * verify that inbound messages include SSH DETECTED from all three servers and PACKET DROPPED messages from Joomla (WWW)
 * verify CSVs contain SSH DETECTED and/or PACKET DROPPED messages as configured
