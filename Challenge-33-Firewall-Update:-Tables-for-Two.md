@@ -24,7 +24,7 @@
 * clear rules: `nft flush ruleset`
 * import rulseset: `nft -f ruleset.nft`
 * Save config: `nft list ruleset > /root/nftables.conf`
-* `apt autoremove --purge iptables`
+* uninstall iptables: `apt autoremove --purge iptables`
 * lost my SSH connection - had to connect directly to console. Probably should have removed iptables last
 * Enable service to autorun: `systemctl enable nftables.service`
 * Start service `systemctl start nftables.service`
@@ -60,7 +60,7 @@
 * clear rules: `nft flush ruleset`
 * import rulseset: `nft -f ruleset.nft`
 * Save config: `nft list ruleset > /root/nftables.conf`
-* `apt autoremove --purge iptables`
+* uninstall iptables: `apt autoremove --purge iptables`
 * Enable service to autorun: `systemctl enable nftables.service`
 * Start service: `systemctl start nftables.service`
 * Restart server.
