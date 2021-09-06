@@ -71,7 +71,7 @@
 * install application from desktop
 * Open Settings > Export to files
 * set criteria to warning or higher
-* Navigate to Destination
+* click "destination"
   * set log folder to C:\Users\playerone\Documents\Logs\
   * set encoding to UTF-8
 * Start server
