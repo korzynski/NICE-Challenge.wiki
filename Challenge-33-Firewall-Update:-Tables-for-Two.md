@@ -15,7 +15,6 @@
   * encode those files in UTF-8
 
 ## SECURITY-DESK
-* IP 172.16.20.55
 * export iptables rules (just in case): `iptables-save > save.txt`
 * Install nftables: `apt install nftables iptables-nftables-compat`
 * translate iptables rules to nftables format: `iptables-restore-translate -f save.txt > ruleset.nft`
