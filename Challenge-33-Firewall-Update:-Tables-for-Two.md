@@ -24,9 +24,9 @@
 * clear rules: `nft flush ruleset`
 * import rulseset: `nft -f ruleset.nft`
 * Save config: `nft list ruleset > /root/nftables.conf`
-* uninstall iptables: `apt autoremove --purge iptables`
 * Enable service to autorun: `systemctl enable nftables.service`
 * Start service: `systemctl start nftables.service`
+* uninstall iptables: `apt autoremove --purge iptables`
 * Restart server.
 
 ## PROD-JOOMLA
