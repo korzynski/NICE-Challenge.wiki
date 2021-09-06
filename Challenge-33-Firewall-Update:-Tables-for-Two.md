@@ -53,7 +53,7 @@
 * iptables-restore-translate apparently not available in this version of Ubuntu:
   * copy the file to sscurity-desk instead: `scp .\iptables.save playerone@72.16.20.55:~\fileshare_iptables.txt`
   * connect to security-desk and translate iptables rules to nftables format: `iptables-restore-translate -f fileshare_iptables.txt > fileshare_ruleset.nft`
-  * copy the new file back to FILESHARE `scp .\fileshare_iptables.txt playerone@172.16.30.100:~\ruleset.nft`
+  * copy the new file back to FILESHARE `scp .\fileshare_ruleset.nft playerone@172.16.30.100:~\ruleset.nft`
 * edit rules: `nano ruleset.nft`
   * add to INPUT rule for dport 22, between "counter" and "accept": `log prefix "SSH DETECTED"`
 * clear rules: `nft flush ruleset`
