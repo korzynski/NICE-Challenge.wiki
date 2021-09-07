@@ -37,7 +37,7 @@
 * edit rules: `nano ruleset.nft`
   * add to end of INPUT chain: `log prefix "PACKET DROPPED";`
   * add to INPUT rule for dport 22, between "counter" and "accept": `log prefix "SSH DETECTED"`
-  * add new rule to INPUT for dport 443 accept
+  * add new INPUT rule chain for dport 443 accept
 * clear rules: `nft flush ruleset`
 * import rulseset: `nft -f ruleset.nft`
 * Save config: `nft list ruleset > /root/nftables.conf`
