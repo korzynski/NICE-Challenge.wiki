@@ -28,6 +28,5 @@
 `$ add system image ./vyos-1.1.8-amd64.iso`
 * show system image to verify the new image is default boot
 * `$ reboot`
-
-
+* show system image to verify the new image is running image
 
