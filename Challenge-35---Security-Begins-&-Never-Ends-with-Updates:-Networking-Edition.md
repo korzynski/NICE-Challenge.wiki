@@ -12,6 +12,7 @@
   * New version is 2.3.5-RELEASE
   * Enable _Perform full backup prior to upgrade_
   * click _Invoke auto upgrade_
+* Wait for reboot. Log in and verify version 2.3.5-RELEASE
 
 # VyOS
 **From Security-Desk**
