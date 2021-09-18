@@ -24,7 +24,8 @@
 * SSH to 172.16.0.1\
 `$ show system image`\
 `1: 1.1.7 (default boot) (running image)`\
-`2: old-non-image-installation` 
+`2: old-non-image-installation`\
+`$ add system image ./vyos-1.1.8-amd64.iso`
 * show system image to verify the new image is default boot
 * `$ reboot`
 
