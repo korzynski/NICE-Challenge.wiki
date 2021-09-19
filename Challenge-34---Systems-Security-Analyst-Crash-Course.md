@@ -1,12 +1,87 @@
-* Read requests.txt on Security-desk
+# Tasks
+* Dev-Web (172.16.21.11) Windows 2008 R2
+  * update WordPress to at least 5.0 and PHP to at least 7.2
+  * Ensure user enumeration is blocked
+  * Verify site accessible and authentication works at dev-www.daswebs.com
+* pfSense (172.16.30.2)
   * Update pfsense (don't uninstall any packages)
-  * Write and implement Snort rule
-* Review Nessus scan and address all issues
-* implement permissions for accounting and HR from requests.txt
-*  read Lynis scan on Security-Desk and implement changes
-* **Prod-Web**
-  * Update Drupal to at least 8.6.x
-  * Install Apache2 module ModSercurity
-    * configure to intercept and block attacks
-  * Implement OWASP core rule set (tar file in home directory on Prod-Web)
+* Snort (172.16.30.2)
+  * **Update pfSense before adding new rule**
+  * identify attack in capture.pcap and write rule to detect and alert (on all interfaces)
+  * ensure alerts written to pfSense system logs
+* Database (172.16.20.4)\
+  Identify and resolve all issues identified in Nessus.html on Security-Desk:\
+  > Unable to access vuln. details on tenable.com website probably due to outdated browser (SSL_VERSION_OR_CIPHER_MISMATCH)
+  * Plugin ID 90317: The remote SSH server is configured to allow weak encryption algorithms or no algorithm at all. Remove the weak ciphers.
+  * Plugin ID 70658: The SSH server is configured to support Cipher Block Chaining (CBC) encryption. Disable CBC mode cipher encryption, and enable CTR or GCM cipher mode encryption.
+  * Plugin ID 71049: The remote SSH server is configured to allow either MD5 or 96-bit MAC algorithms, both of which are considered weak. Disable MD5 and 96-bit MAC algorithms.
 
+* Fileshare (172.16.30.32) FreeBSD\
+Apply access restrictions
+  * Accounting: permit only Brimslock Stones
+  * HR: permit only Sergio Chanel
+
+* Prod-Web (172.16.10.7) CentOS
+  * Update Drupal to at least 8.6.x
+  * Install Apache2 module ModSecurity
+    * Implement OWASP core rule set (tar file in home directory on Prod-Web)
+    * configure to intercept and block attacks
+    * create rule to log auth attempts from 'admin' on Drupal site. Include text "admin sign in" when logged
+  * implement suggested changes from Lynis scan (audit.log) on Security-Desk
+    * change allow_url_fopen to off (disable PHP downloads)
+    * Install Apache modsecurity
+  * Configure WWW to use HTTPS
+  * Use SSL to connect to MySQL instance on Database (172.16.20.4)
+* Domain-Controller (172.16.30.5) Windows
+  * Run dictionary attack against AD instance using /usr/share/wordlists/rockyou.txt 
+  * flag compromised accounts to require password change
+  * DO NOT FLAG uncompromised accounts
+
+# Dev-Web
+  # update WordPress and PHP
+* update WP to at least 5.0 and PHP to at least 7.2
+> Web Platform Installer deprecated and no longer works. 
+> Web browser is IE8 and blocked by modern websites
+* Install Chrome
+* Upgrade PHP
+  * Download PHP 7.3 VC15 x64 Non-Thread Safe from windows.php.net
+   > PHP documentation recommends "If you are using PHP as FastCGI with IIS you should use the Non-Thread Safe (NTS) versions of PHP"
+  * Extract archive to C:\program files (x86)\PHP\v7.3\
+  * Download and install Visual C++ 2017 redistributable (x64) _required dependency_
+  * restart
+  * Launch IIS Manager and select server name
+  * Select PHP Manager and click Register new PHP version
+  * Navigate to php-cgi.exe in new folder
+  * click Check phpinfo() to verify current php version
+> now wordpress fails to launch. Multiple warnings in php-7.3.30_errors.log:\
+> PHP Warning: Illegal string offset 'remember' in C:\inetpub\wwwroot\wp-includes\user.php on line 39\
+> PHP Warning: Cannot assign an empty string to a string offset in C:\inetpub\wwwroot\wp-includes\user.php on line 39 \
+> PHP Warning: Illegal string offset 'user_login' in C:\inetpub\wwwroot\wp-includes\user.php on line 54\ 
+> PHP Fatal error: Uncaught Error: Cannot create references to/from string offsets in C:\inetpub\wwwroot\wp-includes\user.php:54
+  * To resolve perform manual Wordpress upgrade, OR:
+    * edit C:\inetpub\wwwroot\wp-includes\wp-login.php
+    * find line 759 and change `$user = wp_signon( '', $secure_cookie );` to `$user = wp_signon( array(), $secure_cookie );`
+
+* prepare to upgrade Wordpress
+  * Backup WordPress database (highly recommended)
+  * launch MySQL Workbench
+  * connect to Daswebs_user
+  * open Server > Export
+  * select dasweb_site schema and select Export to self-contained file. Note file path c:\users\playerone\Documents\dumps\
+  * click start export
+* Backup Wordpress files (Recommended)
+  * Navigate to C:\inetpub
+  * copy the wwwroot folder
+* Upgrade WordPress
+  * Stop the Default site in IIS
+  * Rename the wwwroot folder under C:\inetpub\ to wwwroot.bak
+  * Browse to wordpress.org and download the ZIP file containing the current wordpress version
+  * Extract the archive to C:\inetpub\ and then rename the wordpress folder to wwwroot
+  * delete the wp-content folder and copy the wp-content from the backup you created
+  * copy the wp-config.php file from the backup to the wwwroot folder
+  * start the site in IIS
+  * log into the admin interface, verify the email address and then update the database
+
+
+  * Ensure user enumeration is blocked
+  * Verify site accessible and authentication works at dev-www.daswebs.com
