@@ -100,4 +100,11 @@ Apply access restrictions
 * Under Plugins > Add New Search, Install, and Activate _Stop User Enumeration_ plugin
 
 ## Verify site accessible and authentication works at dev-www.daswebs.com
+* From Security-Desk make sure you can hit the website and log into the admin page
 
+# pfSense
+## Upgrade pfSense
+* Browse to 172.16.30.2 and log in
+* click the link to install the update
+* check the bo0x to perform a full backup and then Invoke Auto Upgrade
+* go make some tea while you wait
