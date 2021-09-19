@@ -100,7 +100,7 @@ Apply access restrictions
 * Under Plugins > Add New Search, Install, and Activate _Stop User Enumeration_ plugin
 
 ## Verify site accessible and authentication works at dev-www.daswebs.com
-* From Security-Desk make sure you can hit the website and log into the admin page
+* From Security-Desk make sure you can access the website and log into the admin page
 
 # pfSense
 ## Upgrade pfSense
@@ -110,13 +110,24 @@ Apply access restrictions
 * go make some tea while you wait
 
 # Snort
-> ensure pfSense has been upgraded
+> ensure pfSense has been upgraded before creating Snort rules
 * inspect capture.pcap to identify elements of a SYN flood:
   * high volume of SYN packets in short amount of time
   * each to a different destination port on the target
   * handy wireshark filter to discover SYN packets with no ACK: `tcp.flags.syn == 1 && tcp.flags.ack == 0`
-* write Snort rule to detect and alert on all interfaces
-* ensure alerts written to pfSense system logs
+* In the pfSense web interface navigate to Services > Snort > Interfaces
+  * Click Add 
+  * WAN is selected by default
+  * Enable Send alerts to System Log
+  * Click Save
+  * Repeat for DMZ, OPT1 and OPT2 interfaces
+* write Snort rule to detect and alert of SYN flood on all interfaces
+> Reference: http://manual-snort-org.s3-website-us-east-1.amazonaws.com/node27.html
+  * Under Snort Interfaces > WAN Rules, select Custom.rules and type the following:\
+  `alert tcp any any  -> any any (flags: S; msg:"SYN Flood"; classtype:attempted-dos; flow:not_established; detection_filter:track by_dst, count 50, seconds 1; sid:10001; rev:1;)`
+  * Copy and paste in the custom rules for the other interfaces
+  * Start snort on all interfaces
+  * Check Snort > Alerts to verify rule is functioning
 
 # Database 
 * SSH to 172.16.20.4
