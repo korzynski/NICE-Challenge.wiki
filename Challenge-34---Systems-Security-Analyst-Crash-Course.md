@@ -1,30 +1,41 @@
 # Tasks
+
+> Important Note: Certain elements of this challenge are randomized, so this walkthrough may not match your environment exactly. Your environment may be different in a number of ways, so pay careful attention and consider this a rough guide, not step-by-step instructions.
+
+> Important Note #2: As of this writing, the virtual environment is about 5 years old and many of the servers are well out of date. As a result, some tools do not work as they probably are meant to. In many ways, this provides a realistic simulation of starting a new position in a small company that has neglected security for a significant time, but it also significantly increases the difficulty. Keep that in mind and try not to get discouraged.
+
 [Dev-Web](#Dev-Web) (172.16.21.11) Windows 2008 R2 running IIS 6.1
-* (Manually) update WordPress to at least 5.0 and PHP to at least 7.2
+
+* Update WordPress to at least 5.0 and PHP to at least 7.2
 * Ensure user enumeration is blocked
-* Verify site accessible and authentication works at dev-www.daswebs.com
+* Verify site is accessible and authentication works at dev-www.daswebs.com
 
 [pfSense](#pfSense) (172.16.30.2)
+
 * Update pfsense (don't uninstall any packages)
 
 [Snort](#Snort) (172.16.30.2)
-* **Update pfSense before adding new rule**
+
+* **Update pfSense before enabling Snort**
 * identify attack in capture.pcap and write rule to detect and alert (on all interfaces)
 * ensure alerts written to pfSense system logs
 
-[Database](#Database) (172.16.20.4)\
+[Nessus](#Nessus)
+
   Identify and resolve all issues identified in Nessus.html on Security-Desk:
 > Unable to access vuln. details on tenable.com website probably due to outdated browser (SSL_VERSION_OR_CIPHER_MISMATCH)
 * Plugin ID 90317: The remote SSH server is configured to allow weak encryption algorithms or no algorithm at all. Remove the weak ciphers.
 * Plugin ID 70658: The SSH server is configured to support Cipher Block Chaining (CBC) encryption. Disable CBC mode cipher encryption, and enable CTR or GCM cipher mode encryption.
 * Plugin ID 71049: The remote SSH server is configured to allow either MD5 or 96-bit MAC algorithms, both of which are considered weak. Disable MD5 and 96-bit MAC algorithms.
 
-[Fileshare](#Fileshare) (172.16.30.32) FreeBSD\
+[Fileshare](#Fileshare) (172.16.30.32) FreeBSD
+
 Apply access restrictions
 * Accounting: permit only Brimslock Stones
 * HR: permit only Sergio Chanel
 
 [Prod-Web](#Prod-Web) (172.16.10.7) CentOS
+
 * Update Drupal to at least 8.6.x
 * Install Apache2 module ModSecurity
   * Implement OWASP core rule set (tar file in home directory on Prod-Web)
@@ -37,6 +48,7 @@ Apply access restrictions
 * Use SSL to connect to MySQL instance on Database (172.16.20.4)
 
 [Domain-Controller](#Domain-Controller) (172.16.30.5) Windows Server 2008 R2
+
 * Run dictionary attack against AD instance using /usr/share/wordlists/rockyou.txt 
 * flag compromised accounts to require password change
 * DO NOT FLAG uncompromised accounts
@@ -110,6 +122,7 @@ Upgrade pfSense
 * go make some tea while you wait
 
 # Snort
+> Note: this is one of the tasks that is randomized.\
 > Reference: http://manual-snort-org.s3-website-us-east-1.amazonaws.com/node27.html \
 > ensure pfSense has been upgraded before creating Snort rules
 * inspect capture.pcap to identify elements of a SYN flood:
@@ -130,16 +143,14 @@ Upgrade pfSense
   * Start snort on all interfaces
   * Check Snort > Alerts to verify rule is functioning
 
-# Database 
-* SSH to 172.16.20.4
-* `sudo nano /etc/ssh/sshd_config`
-
+# Nessus
 ## Disable weak ciphers
 > Reference: https://www.ssh.com/academy/ssh/sshd_config \
 > Plugin ID 90317: The remote SSH server is configured to allow weak encryption algorithms or no algorithm at all. Remove the weak ciphers.\
 > Plugin ID 70658: The SSH server is configured to support Cipher Block Chaining (CBC) encryption. Disable CBC mode cipher encryption, and enable CTR or GCM cipher mode encryption.\
 > Plugin ID 71049: The remote SSH server is configured to allow either MD5 or 96-bit MAC algorithms, both of which are considered weak. Disable MD5 and 96-bit MAC algorithms.
-
+* SSH to the affected server
+* `sudo nano /etc/ssh/sshd_config`
 * Add the following lines near the top of the file:\
   `Ciphers aes128-ctr,aes192-ctr,aes256-ctr`\
   `MACs hmac-sha2-256,hmac-sha2-512`
@@ -198,7 +209,7 @@ Test all AD passwords against rockyou.txt wordlist and flag any accounts with co
 `ntdsutil: quit`
 
 * Copy the ntds.dit and SYSTEM file to Workstation-Desk 
-* On Workstation Desk install .NET framework 4.6
+* On Workstation Desk search for and install Windows Management Framwork 5.1
 * Download https://github.com/Dionach/NtdsAudit/releases
 * run `NtdsAudit.exe "ntds.dit" -s "SYSTEM" -p pwdump.txt --users-csv users.csv`
 * copy pwdump.txt to security-desk
