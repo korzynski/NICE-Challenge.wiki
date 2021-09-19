@@ -167,8 +167,17 @@ Apply access restrictions
 
 
 #Domain-Controller
-Test all AD passwords against rockyou.txt wordlist and 
-flag any accounts with compromised passwords to change on next login
+Test all AD passwords against rockyou.txt wordlist and flag any accounts with compromised passwords to change on next login
+## Obtain AD database
+* From domain controller open an admin shell\
+`C:\> ntdsutil`\
+`ntdsutil: activate instance ntds`\
+`ntdsutil: ifm`\
+`ifm: create full c:\audit`\
+`ifm: quit`\
+`ntdsutil: quit`
+
+
 * Run dictionary attack against AD instance using /usr/share/wordlists/rockyou.txt 
 * flag compromised accounts to require password change
 * DO NOT FLAG uncompromised accounts
