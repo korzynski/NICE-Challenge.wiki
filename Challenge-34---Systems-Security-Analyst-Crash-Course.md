@@ -165,6 +165,17 @@ Apply access restrictions
 * Click Add type the first part of a username and click Check Names
 * Click OK, enable Modify and click OK
 
+#Prod-Web
+* Update Drupal to at least 8.6.x
+* Install Apache2 module ModSecurity
+  * Implement OWASP core rule set (tar file in home directory on Prod-Web)
+  * configure to intercept and block attacks
+  * create rule to log auth attempts from 'admin' on Drupal site. Include text "admin sign in" when logged
+* implement suggested changes from Lynis scan (audit.log) on Security-Desk
+  * change allow_url_fopen to off (disable PHP downloads)
+  * Install Apache modsecurity
+* Configure WWW to use HTTPS
+* Use SSL to connect to MySQL instance on Database (172.16.20.4)
 
 #Domain-Controller
 Test all AD passwords against rockyou.txt wordlist and flag any accounts with compromised passwords to change on next login
@@ -176,8 +187,12 @@ Test all AD passwords against rockyou.txt wordlist and flag any accounts with co
 `ifm: create full c:\audit`\
 `ifm: quit`\
 `ntdsutil: quit`
-* Browse to C:\ and right click on the audit folder. 
-* select Share With > Specific people > Share
+
+* Copy the ntds.dit and SYSTEM file to Workstation-Desk 
+* On Workstation Desk install .NET framework 4.6
+* Download https://github.com/Dionach/NtdsAudit/releases
+* run `NtdsAudit.exe "ntds.dit" -s "SYSTEM" -p pwdump.txt --users-csv users.csv`
+* copy pwdump.txt to security-desk
 
 * From security-desk, open a terminal shell:\
 `smbclient //172.16.30.5/audit`\
@@ -186,6 +201,7 @@ Test all AD passwords against rockyou.txt wordlist and flag any accounts with co
 `prompt off`\
 `mget *`\
 `exit`
+* Browse to the C:\audit folder and move the ntds.dit and SYSTEM files from the Active Directory and registry folders into the root of C:\audit. Delete the empty folders
 
 
 
