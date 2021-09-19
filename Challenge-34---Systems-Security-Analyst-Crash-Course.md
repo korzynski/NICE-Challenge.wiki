@@ -1,27 +1,26 @@
 # Tasks
-* Dev-Web (172.16.21.11) Windows 2008 R2
+* [Dev-Web](#Dev-Web) (172.16.21.11) Windows 2008 R2
   * update WordPress to at least 5.0 and PHP to at least 7.2
   * Ensure user enumeration is blocked
   * Verify site accessible and authentication works at dev-www.daswebs.com
-* pfSense (172.16.30.2)
+* [pfSense](#pfSense) (172.16.30.2)
   * Update pfsense (don't uninstall any packages)
-* Snort (172.16.30.2)
+* [Snort](#Snort) (172.16.30.2)
   * **Update pfSense before adding new rule**
   * identify attack in capture.pcap and write rule to detect and alert (on all interfaces)
   * ensure alerts written to pfSense system logs
-* Database (172.16.20.4)\
+* [Database](#Database) (172.16.20.4)\
   Identify and resolve all issues identified in Nessus.html on Security-Desk:\
   > Unable to access vuln. details on tenable.com website probably due to outdated browser (SSL_VERSION_OR_CIPHER_MISMATCH)
   * Plugin ID 90317: The remote SSH server is configured to allow weak encryption algorithms or no algorithm at all. Remove the weak ciphers.
   * Plugin ID 70658: The SSH server is configured to support Cipher Block Chaining (CBC) encryption. Disable CBC mode cipher encryption, and enable CTR or GCM cipher mode encryption.
   * Plugin ID 71049: The remote SSH server is configured to allow either MD5 or 96-bit MAC algorithms, both of which are considered weak. Disable MD5 and 96-bit MAC algorithms.
-
-* Fileshare (172.16.30.32) FreeBSD\
+* [Fileshare](#Fileshare) (172.16.30.32) FreeBSD\
 Apply access restrictions
   * Accounting: permit only Brimslock Stones
   * HR: permit only Sergio Chanel
 
-* Prod-Web (172.16.10.7) CentOS
+* [Prod-Web](#Prod-Web) (172.16.10.7) CentOS
   * Update Drupal to at least 8.6.x
   * Install Apache2 module ModSecurity
     * Implement OWASP core rule set (tar file in home directory on Prod-Web)
@@ -32,14 +31,13 @@ Apply access restrictions
     * Install Apache modsecurity
   * Configure WWW to use HTTPS
   * Use SSL to connect to MySQL instance on Database (172.16.20.4)
-* Domain-Controller (172.16.30.5) Windows
+* [Domain-Controller](#Domain-Controller) (172.16.30.5) Windows
   * Run dictionary attack against AD instance using /usr/share/wordlists/rockyou.txt 
   * flag compromised accounts to require password change
   * DO NOT FLAG uncompromised accounts
 
 # Dev-Web
-  # update WordPress and PHP
-* update WP to at least 5.0 and PHP to at least 7.2
+## Upgrade PHP to at least 7.2
 > Web Platform Installer deprecated and no longer works. 
 > Web browser is IE8 and blocked by modern websites
 * Install Chrome
@@ -62,8 +60,8 @@ Apply access restrictions
     * edit C:\inetpub\wwwroot\wp-includes\wp-login.php
     * find line 759 and change `$user = wp_signon( '', $secure_cookie );` to `$user = wp_signon( array(), $secure_cookie );`
 
-* prepare to upgrade Wordpress
-  * Backup WordPress database (highly recommended)
+## Upgrade WordPress to at least 5.0
+* Backup WordPress database (highly recommended)
   * launch MySQL Workbench
   * connect to Daswebs_user
   * open Server > Export
