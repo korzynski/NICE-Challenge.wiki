@@ -109,8 +109,16 @@ Apply access restrictions
 * check the bo0x to perform a full backup and then Invoke Auto Upgrade
 * go make some tea while you wait
 
-# Database 
+# Snort
+> ensure pfSense has been upgraded
+* inspect capture.pcap to identify elements of a SYN flood:
+  * high volume of SYN packets in short amount of time
+  * each to a different destination port on the target
+  * handy wireshark filter to discover SYN packets with no ACK: `tcp.flags.syn == 1 && tcp.flags.ack == 0`
+* write Snort rule to detect and alert on all interfaces
+* ensure alerts written to pfSense system logs
 
+# Database 
 * SSH to 172.16.20.4
 * `sudo nano /etc/ssh/sshd_config`
 
@@ -118,12 +126,10 @@ Apply access restrictions
 > Plugin ID 90317: The remote SSH server is configured to allow weak encryption algorithms or no algorithm at all. Remove the weak ciphers.
 > Plugin ID 70658: The SSH server is configured to support Cipher Block Chaining (CBC) encryption. Disable CBC mode cipher encryption, and enable CTR or GCM cipher mode encryption.
 > Plugin ID 71049: The remote SSH server is configured to allow either MD5 or 96-bit MAC algorithms, both of which are considered weak. Disable MD5 and 96-bit MAC algorithms.
-* Add the following lines near the top of the file (copy from https://www.ssh.com/academy/ssh/sshd_config):\
-`Ciphers aes128-ctr,aes192-ctr,aes256-ctr`
-`MACs hmac-sha2-256,hmac-sha2-512` (hmac-sha1 not recommended in production but won't break the Challenge check)
+> Visit https://www.ssh.com/academy/ssh/sshd_config for more details on hardening OpenSSH server
+* Add the following lines near the top of the file:\
+  `Ciphers aes128-ctr,aes192-ctr,aes256-ctr`\
+  `MACs hmac-sha2-256,hmac-sha2-512`
+* restart SSHD server\
+  `sudo service ssh restart`
 
-
-* restart SSHD server
-`sudo service ssh restart`
-
-Disable weak ciphers
