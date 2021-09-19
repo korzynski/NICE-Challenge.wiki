@@ -1,6 +1,6 @@
 # Tasks
-[Dev-Web](#Dev-Web) (172.16.21.11) Windows 2008 R2
-* update WordPress to at least 5.0 and PHP to at least 7.2
+[Dev-Web](#Dev-Web) (172.16.21.11) Windows 2008 R2 running IIS 6.1
+* (Manually) update WordPress to at least 5.0 and PHP to at least 7.2
 * Ensure user enumeration is blocked
 * Verify site accessible and authentication works at dev-www.daswebs.com
 
@@ -53,11 +53,11 @@ Apply access restrictions
    > PHP documentation recommends "If you are using PHP as FastCGI with IIS you should use the Non-Thread Safe (NTS) versions of PHP"
   * Extract archive to C:\program files (x86)\PHP\v7.3\
   * Download and install Visual C++ 2017 redistributable (x64) _required dependency_
-  * restart
+  * restart server
   * Launch IIS Manager and select server name
   * Select PHP Manager and click Register new PHP version
   * Navigate to php-cgi.exe in new folder
-  * click Check phpinfo() to verify current php version
+  * click Check phpinfo() to verify PHP version
 > now wordpress fails to launch. Multiple warnings in php-7.3.30_errors.log:\
 > PHP Warning: Illegal string offset 'remember' in C:\inetpub\wwwroot\wp-includes\user.php on line 39\
 > PHP Warning: Cannot assign an empty string to a string offset in C:\inetpub\wwwroot\wp-includes\user.php on line 39 \
@@ -103,13 +103,14 @@ Apply access restrictions
 * From Security-Desk make sure you can access the website and log into the admin page
 
 # pfSense
-## Upgrade pfSense
+Upgrade pfSense
 * Browse to 172.16.30.2 and log in
 * click the link to install the update
 * check the bo0x to perform a full backup and then Invoke Auto Upgrade
 * go make some tea while you wait
 
 # Snort
+> Reference: http://manual-snort-org.s3-website-us-east-1.amazonaws.com/node27.html \
 > ensure pfSense has been upgraded before creating Snort rules
 * inspect capture.pcap to identify elements of a SYN flood:
   * high volume of SYN packets in short amount of time
@@ -122,7 +123,6 @@ Apply access restrictions
   * Click Save
   * Repeat for DMZ, OPT1 and OPT2 interfaces
 * write Snort rule to detect and alert of SYN flood on all interfaces
-> Reference: http://manual-snort-org.s3-website-us-east-1.amazonaws.com/node27.html
   * Under Snort Interfaces > WAN Rules, select Custom.rules and type the following:\
   `alert tcp any any  -> any any (msg:"SYN Flood"; classtype:attempted-dos; flags: S; flow:not_established; detection_filter:track by_dst, count 50, seconds 1; sid:10001; rev:1;)`
   > trigger on 50 SYN packets to a single destination within 1 second with no connection established. Log as attempted DOS
@@ -135,13 +135,24 @@ Apply access restrictions
 * `sudo nano /etc/ssh/sshd_config`
 
 ## Disable weak ciphers
-> Plugin ID 90317: The remote SSH server is configured to allow weak encryption algorithms or no algorithm at all. Remove the weak ciphers.
-> Plugin ID 70658: The SSH server is configured to support Cipher Block Chaining (CBC) encryption. Disable CBC mode cipher encryption, and enable CTR or GCM cipher mode encryption.
+> Reference: https://www.ssh.com/academy/ssh/sshd_config \
+> Plugin ID 90317: The remote SSH server is configured to allow weak encryption algorithms or no algorithm at all. Remove the weak ciphers.\
+> Plugin ID 70658: The SSH server is configured to support Cipher Block Chaining (CBC) encryption. Disable CBC mode cipher encryption, and enable CTR or GCM cipher mode encryption.\
 > Plugin ID 71049: The remote SSH server is configured to allow either MD5 or 96-bit MAC algorithms, both of which are considered weak. Disable MD5 and 96-bit MAC algorithms.
-> Visit https://www.ssh.com/academy/ssh/sshd_config for more details on hardening OpenSSH server
+
 * Add the following lines near the top of the file:\
   `Ciphers aes128-ctr,aes192-ctr,aes256-ctr`\
   `MACs hmac-sha2-256,hmac-sha2-512`
 * restart SSHD server\
   `sudo service ssh restart`
 
+# Fileshare 
+> Resource: https://docs.freebsd.org/en/books/handbook/network-servers/#network-samba
+
+Apply access restrictions
+- HR: permit only Sergio Chanel
+
+* SSH to 172.16.30.32
+* `sudo nano /usr/local/etc/smb.conf`
+* Under [Accounting]
+  * set pubpermit only Brimslock Stones
