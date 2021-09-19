@@ -176,6 +176,17 @@ Test all AD passwords against rockyou.txt wordlist and flag any accounts with co
 `ifm: create full c:\audit`\
 `ifm: quit`\
 `ntdsutil: quit`
+* Browse to C:\ and right click on the audit folder. 
+* select Share With > Specific people > Share
+
+* From security-desk, open a terminal shell:\
+`smbclient //172.16.30.5/audit`\
+`mask ""`\
+`recurse on`\
+`prompt off`\
+`mget *`\
+`exit`
+
 
 
 * Run dictionary attack against AD instance using /usr/share/wordlists/rockyou.txt 
