@@ -36,7 +36,7 @@ Apply access restrictions
 * Configure WWW to use HTTPS
 * Use SSL to connect to MySQL instance on Database (172.16.20.4)
 
-[Domain-Controller](#Domain-Controller) (172.16.30.5) Windows
+[Domain-Controller](#Domain-Controller) (172.16.30.5) Windows Server 2008 R2
 * Run dictionary attack against AD instance using /usr/share/wordlists/rockyou.txt 
 * flag compromised accounts to require password change
 * DO NOT FLAG uncompromised accounts
@@ -147,12 +147,28 @@ Upgrade pfSense
   `sudo service ssh restart`
 
 # Fileshare 
-> Resource: https://docs.freebsd.org/en/books/handbook/network-servers/#network-samba
+> Reference: https://wiki.samba.org/index.php/Setting_up_a_Share_Using_Windows_ACLs
+> Reference: https://www.freebsd.org/cgi/man.cgi?query=smb.conf
 
 Apply access restrictions
-- HR: permit only Sergio Chanel
-
-* SSH to 172.16.30.32
+* SSH to Fileshare (172.16.30.32)
 * `sudo nano /usr/local/etc/smb.conf`
-* Under [Accounting]
-  * set pubpermit only Brimslock Stones
+> Note that the Domain Controller is the password server
+> Note that the Accounting and HR shares are configured with `vfs objects = acl_xattr`. This means they are using Windows NTFS4 ACL permissions
+* log into a windows computer
+* Click Start and type Computer Management
+* Select Action > Connect to another Computer
+* type the IP of the file server
+* Expand system tools > Shared Folders > Shares
+* Right click a share, select Properties > Security and then click Edit
+* Highlight the Everyone entry and click Remove
+* Click Add type the first part of a username and click Check Names
+* Click OK, enable Modify and click OK
+
+
+#Domain-Controller
+Test all AD passwords against rockyou.txt wordlist and 
+flag any accounts with compromised passwords to change on next login
+* Run dictionary attack against AD instance using /usr/share/wordlists/rockyou.txt 
+* flag compromised accounts to require password change
+* DO NOT FLAG uncompromised accounts
