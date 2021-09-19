@@ -73,15 +73,18 @@ Apply access restrictions
   * Navigate to C:\inetpub
   * copy the wwwroot folder
 * Upgrade WordPress
-  * Stop the Default site in IIS
-  * Rename the wwwroot folder under C:\inetpub\ to wwwroot.bak
-  * Browse to wordpress.org and download the ZIP file containing the current wordpress version
-  * Extract the archive to C:\inetpub\ and then rename the wordpress folder to wwwroot
-  * delete the wp-content folder and copy the wp-content from the backup you created
-  * copy the wp-config.php file from the backup to the wwwroot folder
-  * start the site in IIS
-  * log into the admin interface, verify the email address and then update the database
-
+   * Browse to wordpress.org and download the ZIP file containing the current wordpress version
+   * Extract the archive to C:\inetpub\
+   * Stop the Default site in IIS
+   * Under C:\inetpub\ rename the wwwroot folder to wwwroot.bak
+   * Rename the wordpress folder to wwwroot
+   * delete the wp-content folder and copy the wp-content from the backup you created
+   * copy the wp-config.php file from the backup to the wwwroot folder
+   * start the site in IIS
+   * log into the admin interface, verify the email address and then launch the database update
+   * verify WP version is at least 5.0
+   * verify that WP is running on PHP 7.2 or higher
+    * Tools > Site Health > Info > Server > PHP version
 
   * Ensure user enumeration is blocked
   * Verify site accessible and authentication works at dev-www.daswebs.com
