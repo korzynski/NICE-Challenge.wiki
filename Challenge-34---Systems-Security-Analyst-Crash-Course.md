@@ -165,8 +165,17 @@ Apply access restrictions
 * Click Add type the first part of a username and click Check Names
 * Click OK, enable Modify and click OK
 
-#Prod-Web
-* Update Drupal to at least 8.6.x
+# Prod-Web
+## Update Drupal to at least 8.6.x
+* Before you can access the Drupal website to download the update, you will have to update the root certificates on the workstation.
+  * From Workstation-Desk download and install Chrome browser
+  * Search for "windows urgent trusted root updates". The first link should be a microsoft.com article with links to update the root certificate store. 
+  * Download and install the update for x86-based versions of Windows 7, then reboot.
+* Update Drupal
+  * Open a web browser to the Pro-Web website (172.16.10.7)
+  * 
+
+
 * Install Apache2 module ModSecurity
   * Implement OWASP core rule set (tar file in home directory on Prod-Web)
   * configure to intercept and block attacks
@@ -177,7 +186,7 @@ Apply access restrictions
 * Configure WWW to use HTTPS
 * Use SSL to connect to MySQL instance on Database (172.16.20.4)
 
-#Domain-Controller
+# Domain-Controller
 Test all AD passwords against rockyou.txt wordlist and flag any accounts with compromised passwords to change on next login
 ## Obtain AD database
 * From domain controller open an admin shell\
