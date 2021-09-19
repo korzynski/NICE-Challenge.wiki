@@ -108,3 +108,22 @@ Apply access restrictions
 * click the link to install the update
 * check the bo0x to perform a full backup and then Invoke Auto Upgrade
 * go make some tea while you wait
+
+# Database 
+
+* SSH to 172.16.20.4
+* `sudo nano /etc/ssh/sshd_config`
+
+## Disable weak ciphers
+> Plugin ID 90317: The remote SSH server is configured to allow weak encryption algorithms or no algorithm at all. Remove the weak ciphers.
+> Plugin ID 70658: The SSH server is configured to support Cipher Block Chaining (CBC) encryption. Disable CBC mode cipher encryption, and enable CTR or GCM cipher mode encryption.
+> Plugin ID 71049: The remote SSH server is configured to allow either MD5 or 96-bit MAC algorithms, both of which are considered weak. Disable MD5 and 96-bit MAC algorithms.
+* Add the following lines near the top of the file (copy from https://www.ssh.com/academy/ssh/sshd_config):\
+`Ciphers aes128-ctr,aes192-ctr,aes256-ctr`
+`MACs hmac-sha2-256,hmac-sha2-512` (hmac-sha1 not recommended in production but won't break the Challenge check)
+
+
+* restart SSHD server
+`sudo service ssh restart`
+
+Disable weak ciphers
