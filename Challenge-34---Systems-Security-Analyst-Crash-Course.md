@@ -124,7 +124,8 @@ Apply access restrictions
 * write Snort rule to detect and alert of SYN flood on all interfaces
 > Reference: http://manual-snort-org.s3-website-us-east-1.amazonaws.com/node27.html
   * Under Snort Interfaces > WAN Rules, select Custom.rules and type the following:\
-  `alert tcp any any  -> any any (flags: S; msg:"SYN Flood"; classtype:attempted-dos; flow:not_established; detection_filter:track by_dst, count 50, seconds 1; sid:10001; rev:1;)`
+  `alert tcp any any  -> any any (msg:"SYN Flood"; classtype:attempted-dos; flags: S; flow:not_established; detection_filter:track by_dst, count 50, seconds 1; sid:10001; rev:1;)`
+  > trigger on 50 SYN packets to a single destination within 1 second with no connection established. Log as attempted DOS
   * Copy and paste in the custom rules for the other interfaces
   * Start snort on all interfaces
   * Check Snort > Alerts to verify rule is functioning
