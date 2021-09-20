@@ -167,11 +167,12 @@ Upgrade pfSense
 * restart SSHD server\
   `sudo service ssh restart`
 
-# Fileshare 
+# Fileshare
+## This section is under construction. Do not follow these steps or you might PERMANENTLY break the file permissions.
+
 > Reference: https://wiki.samba.org/index.php/Setting_up_a_Share_Using_Windows_ACLs
 > Reference: https://www.freebsd.org/cgi/man.cgi?query=smb.conf
 
-## This section is under construction. Do not follow these instructions or you will break the file permissions.
 Apply access restrictions
 * SSH to Fileshare (172.16.30.32)
 * `sudo nano /usr/local/etc/smb.conf`
@@ -186,6 +187,7 @@ Apply access restrictions
 * Highlight the Everyone entry and click Remove
 * Click Add type the first part of a username and click Check Names
 * Click OK, enable Modify and click OK
+* **BORK**
 
 # Prod-Web
 ## Update Drupal to at least 8.6.x
@@ -217,7 +219,25 @@ Apply access restrictions
   * follow the instructions to complete update
 
 ## Install Apache2 module ModSecurity
-  * Implement OWASP core rule set (tar file in home directory on Prod-Web)
+> Never got this to work
+
+> Reference: https://phoenixnap.com/kb/setup-configure-modsecurity-on-apache
+  * `sudo yum install mod_security mod_security_crs`
+
+## Implement OWASP core rule set
+* extract the OWSAP rules in the home directory: 
+`tar xzvf ./modsec_crs.tar.gz`
+* navigate into the extracted folder and move the OWASP rules to the modsecurity directory: \
+`cd owasp-modsecurity-crs-3.0.2`\
+`sudo mv rules/ /etc/httpd/modsecurity.d/`\
+`sudo chown -R root:root /etc/httpd/modsecurity.d/rules/`\
+`sudo nano /etc/httpd/conf.d/mod_security.conf`
+* under #ModSecurity Core Rules Set configuration, add: \
+`Include modsecurity.d/rules/*.conf`
+* verify that SecRuleEngine is *On*
+* `sudo service httpd restart`
+
+(tar file in home directory on Prod-Web)
   * configure to intercept and block attacks
   * create rule to log auth attempts from 'admin' on Drupal site. Include text "admin sign in" when logged
 
