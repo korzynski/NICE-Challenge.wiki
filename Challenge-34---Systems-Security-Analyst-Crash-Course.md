@@ -150,7 +150,7 @@ Upgrade pfSense
   * Check Snort > Alerts to verify rule is functioning
 
 # Nessus
-## Disable weak ciphers
+> Note: This task may be randomized\
 > Reference: https://www.ssh.com/academy/ssh/sshd_config \
 > Plugin ID 90317: The remote SSH server is configured to allow weak encryption algorithms or no algorithm at all. Remove the weak ciphers.\
 > Plugin ID 70658: The SSH server is configured to support Cipher Block Chaining (CBC) encryption. Disable CBC mode cipher encryption, and enable CTR or GCM cipher mode encryption.\
@@ -250,6 +250,7 @@ Apply access restrictions
 * Use SSL to connect to MySQL instance on Database (172.16.20.4)
 
 # Domain-Controller
+> Note: This task may be randomized \
 Test all AD passwords against rockyou.txt wordlist and flag any accounts with compromised passwords to change on next login
 
 The designers want you to use Kali tools to do this, but most of the offline password cracking tools on that workstation are non-functional. Maybe they intend us to do an online brute force, but this seems unlikely since we have admin access to the DC.
