@@ -267,12 +267,13 @@ With a bit of elbow grease, this can be done in Windows instead.
 `ifm: create full c:\audit`\
 `ifm: quit`\
 `ntdsutil: quit`
+* Navigate to c:\audit and collect the files named **ntdis.dit** and **SYSTEM** for use in the next step
 
 ## Obtain password hashes 
 * Download and install .NET Framework 4.6 Offline Installer (The web installer won't work)
 * Download and install NTDSAudit from https://github.com/Dionach/NtdsAudit/releases
 * run `NtdsAudit.exe "ntds.dit" -s "SYSTEM" -p pwdump.txt --users-csv users.csv`
-* pwdump.txt contains the password hashes
+* this creates a file named pwdump.txt containing the NT password hashes
 
 ## Crack the hashes
 * Download the Windows binary of John the Ripper from https://openwall.com/john
@@ -283,4 +284,4 @@ With a bit of elbow grease, this can be done in Windows instead.
 ## Flag the cracked accounts
 > Note the compromised account(s) might be different between instances
 * Log onto the Domain Controller and set the compromised accounts to require password change
-* DO NOT FLAG uncompromised accounts. This will trigger the integrity check which will never transition back to green
+* DO NOT FLAG uncompromised accounts. This will permanetly trigger the integrity check to red
