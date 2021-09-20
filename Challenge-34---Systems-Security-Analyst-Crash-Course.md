@@ -201,13 +201,27 @@ Apply access restrictions
   * log into Drupal and go to Administration > Configuration > Development > Maintenance mode
   * check "Put site into maintenance mode"
   * Save
+* Delete the files from the top-level directory as well as the core and vendor directories, leaving the modules, profiles, sites, and themes directories
+  * navigate to the drupal install folder
+  * remove core and vendor directories: `rm -rf core vendor`
+  * remove the files from the top-level directory: `rm -f *.* .[a-z]*`
+* get new Drupal files
+  * return to your home directory and download an updated Drupal package: `wget https://ftp.drupal.org/files/projects/drupal-x.y.z.tar.gz` (using the version number you recorded earlier)
+  * extract: `tar zxf drupal-x.y.z.tar.gz`
+  * copy the replacement files and folders to the drupal folder:\
+`cd drupal-x.y.z`\
+`cp -R core vendor /path/to/your/drupal/directory`\
+`cp *.* .[a-z]* /path/to/your/drupal/directory`
+* update the database tables
+  * In a web browser, navigate to http://[siteaddress]/update.php
+  * follow the instructions to complete update
 
-
-* Install Apache2 module ModSecurity
+## Install Apache2 module ModSecurity
   * Implement OWASP core rule set (tar file in home directory on Prod-Web)
   * configure to intercept and block attacks
   * create rule to log auth attempts from 'admin' on Drupal site. Include text "admin sign in" when logged
-* implement suggested changes from Lynis scan (audit.log) on Security-Desk
+
+## implement suggested changes from Lynis scan (audit.log) on Security-Desk
   * change allow_url_fopen to off (disable PHP downloads)
   * Install Apache modsecurity
 * Configure WWW to use HTTPS
@@ -215,9 +229,14 @@ Apply access restrictions
 
 # Domain-Controller
 Test all AD passwords against rockyou.txt wordlist and flag any accounts with compromised passwords to change on next login
-The designers want you to use Kali tools to do this, but most of the hash cracking tools on there seemed to be non-functional. With a bit of elbow grease, it can be done in Windows.
+
+The designers want you to use Kali tools to do this, but most of the offline password cracking tools on that workstation are non-functional. Maybe they intend us to do an online brute force, but this seems unlikely since we have admin access to the DC.
+
+With a bit of elbow grease, this can be done in Windows instead.
 
 ## Obtain AD database
+> Reference: https://www.dionach.com/en-us/blog/active-directory-password-auditing-part-1-dumping-the-hashes/
+
 * From domain controller open an admin shell\
 `C:\> ntdsutil`\
 `ntdsutil: activate instance ntds`\
@@ -226,23 +245,19 @@ The designers want you to use Kali tools to do this, but most of the hash cracki
 `ifm: quit`\
 `ntdsutil: quit`
 
-* Copy the ntds.dit and SYSTEM file to Workstation-Desk 
-* On Workstation Desk search for and install Windows Management Framwork 5.1
-* Download https://github.com/Dionach/NtdsAudit/releases
+## Obtain password hashes 
+* Download and install .NET Framework 4.6 Offline Installer (The web installer won't work)
+* Download and install NTDSAudit from https://github.com/Dionach/NtdsAudit/releases
 * run `NtdsAudit.exe "ntds.dit" -s "SYSTEM" -p pwdump.txt --users-csv users.csv`
-* copy pwdump.txt to security-desk
+* pwdump.txt contains the password hashes
 
-* From security-desk, open a terminal shell:\
-`smbclient //172.16.30.5/audit`\
-`mask ""`\
-`recurse on`\
-`prompt off`\
-`mget *`\
-`exit`
-* Browse to the C:\audit folder and move the ntds.dit and SYSTEM files from the Active Directory and registry folders into the root of C:\audit. Delete the empty folders
+## Crack the hashes
+* Download the Windows binary of John the Ripper from https://openwall.com/john
+* copy the rockyou.txt file from the Security-Desk machine
+* Extract the archive and run `./john.exe --format=nt pwdump.txt --wordlist=rockyou.txt` to crack the hashes using rockyou.txt
+* If you rerun the command, john won't reprint hashes it has already cracked. To reprint, run `./john.exe --format=nt pwdump.txt --show`
 
-
-
-* Run dictionary attack against AD instance using /usr/share/wordlists/rockyou.txt 
-* flag compromised accounts to require password change
-* DO NOT FLAG uncompromised accounts
+## Flag the cracked accounts
+> Note the compromised account(s) might be different between instances
+* Log onto the Domain Controller and set the compromised accounts to require password change
+* DO NOT FLAG uncompromised accounts. This will trigger the integrity check which will never transition back to green
