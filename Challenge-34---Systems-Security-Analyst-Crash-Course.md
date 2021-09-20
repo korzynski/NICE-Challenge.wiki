@@ -1,8 +1,11 @@
-# Tasks
-
 > Important Note: Certain elements of this challenge are randomized, so this walkthrough may not match your environment exactly. Your environment may be different in a number of ways, so pay careful attention and consider this a rough guide, not step-by-step instructions.
 
-> Important Note #2: As of this writing, the virtual environment is about 5 years old and many of the servers are well out of date. As a result, some tools do not work as they probably are meant to. In many ways, this provides a realistic simulation of starting a new position in a small company that has neglected security for a significant time, but it also significantly increases the difficulty. Keep that in mind and try not to get discouraged.
+> Important Note #2: As of this writing, the virtual environment is about 5 years old and many of the servers are significantly out of date. As a result, some tools do not work as they probably are meant to and most websites will not accept connections from the insecure browsers. In many ways, this provides a realistic simulation of starting a new position in a small company that has neglected security for a significant time, but it also significantly increases the difficulty. Keep that in mind and try not to get discouraged.
+
+# Tasks
+
+[Root Certificates](#Root-Certs)
+* Optional step to update Windows desktops for web browsing
 
 [Dev-Web](#Dev-Web) (172.16.21.11) Windows 2008 R2 running IIS 6.1
 
@@ -54,6 +57,13 @@ Apply access restrictions
 * DO NOT FLAG uncompromised accounts
 
 ***
+# Root-Certs
+
+This is not a necessary step, but it can prevent errors when attempting to browse the web from Windows desktops in the virtual environment.
+Due to the age of the installations, most machines do not trust the current Root Certificate Authorities and will not connect to secure websites. Installing a current browser and updating the trusted Root CAs will resolve this on Windows machines. 
+  * Install Chrome browser
+  * Search for "windows urgent trusted root updates". The first link should be a Microsoft.com article with links to update the root certificate store. 
+  * Download and install the update for appropriate edition of Windows, then reboot.
 
 # Dev-Web
 ## Upgrade PHP to at least 7.2
@@ -161,6 +171,7 @@ Upgrade pfSense
 > Reference: https://wiki.samba.org/index.php/Setting_up_a_Share_Using_Windows_ACLs
 > Reference: https://www.freebsd.org/cgi/man.cgi?query=smb.conf
 
+## This section is under construction. Do not follow these instructions or you will break the file permissions.
 Apply access restrictions
 * SSH to Fileshare (172.16.30.32)
 * `sudo nano /usr/local/etc/smb.conf`
@@ -178,13 +189,18 @@ Apply access restrictions
 
 # Prod-Web
 ## Update Drupal to at least 8.6.x
-* Before you can access the Drupal website to download the update, you will have to update the root certificates on the workstation.
-  * From Workstation-Desk download and install Chrome browser
-  * Search for "windows urgent trusted root updates". The first link should be a microsoft.com article with links to update the root certificate store. 
-  * Download and install the update for x86-based versions of Windows 7, then reboot.
+
+> reference: https://www.drupal.org/docs/updating-drupal/updating-drupal-core-manually
+
+* If you already know the Drupal version to update to, you can skip to the next bullet titled "Update Drupal"
+  * Otherwise, to locate the current version you will have to browse the Drupal website from a functional browser. 
+  * Browse to https://www.drupal.org/project/drupal/releases/ and record the version number you will upgrade to (but don't download it)
+  * I recommend doing this from a computer outside of the virtual environment.
 * Update Drupal
   * Open a web browser to the Pro-Web website (172.16.10.7)
-  * 
+  * log into Drupal and go to Administration > Configuration > Development > Maintenance mode
+  * check "Put site into maintenance mode"
+  * Save
 
 
 * Install Apache2 module ModSecurity
@@ -199,6 +215,8 @@ Apply access restrictions
 
 # Domain-Controller
 Test all AD passwords against rockyou.txt wordlist and flag any accounts with compromised passwords to change on next login
+The designers want you to use Kali tools to do this, but most of the hash cracking tools on there seemed to be non-functional. With a bit of elbow grease, it can be done in Windows.
+
 ## Obtain AD database
 * From domain controller open an admin shell\
 `C:\> ntdsutil`\
