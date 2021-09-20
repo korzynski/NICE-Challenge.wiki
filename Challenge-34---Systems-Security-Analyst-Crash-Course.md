@@ -101,10 +101,10 @@ Due to the age of the installations, most machines do not trust the current Root
    * Browse to wordpress.org and download the ZIP file containing the current wordpress version
    * Extract the archive to C:\inetpub\
    * Stop the Default site in IIS
-   * Under C:\inetpub\ rename the wwwroot folder to wwwroot.bak
-   * Rename the wordpress folder to wwwroot
-   * delete the wp-content folder and copy the wp-content from the backup you created
-   * copy the wp-config.php file from the backup to the wwwroot folder
+   * Under C:\inetpub\ rename the original wwwroot folder to wwwroot.bak
+   * Rename the newly extracted wordpress folder to wwwroot
+   * in the new wwwroot folder delete the wp-content folder and copy the wp-content from wwwroot.bak
+   * copy the wp-config.php file from wwwroot.bak to the new wwwroot folder
    * start the site in IIS
    * log into the admin interface, verify the email address and then launch the database update
    * verify WP version is at least 5.0
