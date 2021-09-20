@@ -91,15 +91,11 @@ Due to the age of the installations, most machines do not trust the current Root
 
 ## Upgrade WordPress to at least 5.0
 * Backup WordPress database (highly recommended)
-  * launch MySQL Workbench
+  * From Dev-Web launch MySQL Workbench
   * connect to Daswebs_user
   * open Server > Export
   * select dasweb_site schema and select Export to self-contained file. Note file path c:\users\playerone\Documents\dumps\
   * click start export
-
-* Backup Wordpress files (Recommended)
-  * Navigate to C:\inetpub
-  * copy the wwwroot folder
 
 * Upgrade WordPress
    * Browse to wordpress.org and download the ZIP file containing the current wordpress version
