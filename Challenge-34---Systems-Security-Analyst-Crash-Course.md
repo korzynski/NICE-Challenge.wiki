@@ -219,7 +219,7 @@ Apply access restrictions
   * follow the instructions to complete update
 
 ## Install Apache2 module ModSecurity
-> Never got this to work
+> Never got any of this to work. It just broke the site. YMMV
 
 > Reference: https://phoenixnap.com/kb/setup-configure-modsecurity-on-apache
   * `sudo yum install mod_security mod_security_crs`
@@ -237,13 +237,19 @@ Apply access restrictions
 * verify that SecRuleEngine is *On*
 * `sudo service httpd restart`
 
-(tar file in home directory on Prod-Web)
-  * configure to intercept and block attacks
-  * create rule to log auth attempts from 'admin' on Drupal site. Include text "admin sign in" when logged
+## Create rule to log auth attempts from 'admin' on Drupal site. Include text "admin sign in" when logged
+> Not completed
 
-## implement suggested changes from Lynis scan (audit.log) on Security-Desk
+## Implement suggested changes from Lynis scan (audit.log) on Security-Desk
+> Not completed
   * change allow_url_fopen to off (disable PHP downloads)
-  * Install Apache modsecurity
+* create new php.ini file: `sudo nano /var/www/html/drupal/php.ini`
+* add `allow_url_fopen = off`
+* save
+* `sudo service httpd restart`
+
+## implement additional requests
+> Not completed
 * Configure WWW to use HTTPS
 * Use SSL to connect to MySQL instance on Database (172.16.20.4)
 
