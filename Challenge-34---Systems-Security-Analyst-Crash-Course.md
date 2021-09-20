@@ -1,6 +1,6 @@
 > Important Note: Certain elements of this challenge are randomized, so your environment may be different in a number of ways. Pay careful attention and consider this a rough guide, not step-by-step instructions.
 
-> Important Note #2: As of this writing, the virtual environment is about 5 years old and many of the servers are significantly out of date. As a result, some tools do not work as they probably are meant to and most websites will not accept connections from the insecure browsers. In many ways, this provides a realistic simulation of starting a new position in a small company that has neglected security for a significant time, but it also significantly increases the difficulty. Keep that in mind and try not to get discouraged.
+> Important Note #2: As of this writing, the virtual environment is about 5 years old and many of the servers are significantly out of date. As a result, some tools do not work as they probably are meant to and most websites will not accept connections from the insecure browsers. In many ways, this provides a realistic simulation of starting a new position in a small company that has neglected security for a long time, but it also significantly increases the difficulty. Keep that in mind and try not to get discouraged.
 
 # Tasks
 
